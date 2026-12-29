@@ -56,10 +56,39 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
           name: Converter ${{ github.event.inputs.tag || github.ref_name }}
-          generate_release_notes: true
+          body: |
+            ## Converter ${{ github.event.inputs.tag || github.ref_name }}
+
+            Convert anything to anything — right from your terminal.
+            Paste or drag & drop a file, press a number, and FFmpeg converts it.
+            The result is saved to `~/Downloads/Converter` and copied to your
+            clipboard **as a file**, ready to paste anywhere.
+
+            ### Highlights
+            - Full TUI (`cnv`) with paste / drag & drop
+            - Inline mode (`cnv file.mp4`) — minimal numbered list below your command
+            - Headless mode (`cnv file.mp4 --to mp3`) for scripts
+            - Video ⇄ audio, audio → video with cover art / waveform visual, image formats
+            - Smart encoding: stream-copy when possible, sensible quality defaults otherwise
+            - Never overwrites existing files
+
+            ### Downloads
+            | OS | File |
+            |---|---|
+            | Windows (64-bit) | `cnv-windows-amd64.exe` → rename to `cnv.exe`, put it on your PATH |
+            | Linux (64-bit) | `cnv-linux-amd64` → `chmod +x`, move to `~/.local/bin/cnv` |
+            | macOS Intel | `cnv-darwin-amd64` |
+            | macOS Apple Silicon | `cnv-darwin-arm64` |
+
+            **Requires FFmpeg + ffprobe on PATH**
+            Windows: `winget install Gyan.FFmpeg` · macOS: `brew install ffmpeg` · Linux: `sudo apt install ffmpeg`
+
+            Verify downloads with `SHA256SUMS.txt`.
           files: dist/*
