@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="logo.png" alt="Converter Logo" width="220" />
+  <img src="logo.png?v=2" alt="Converter Logo" width="220" />
 
   <p><strong>Convert anything to anything — right from your terminal.</strong></p>
 
@@ -26,7 +26,7 @@ No uploads, no websites, no accounts. Everything happens locally.
 ## 📸 Screenshot
 
 <p align="center">
-  <img src="preview.png" alt="Converter TUI" width="100%"/>
+  <img src="preview.png?v=2" alt="Converter TUI" width="100%"/>
 </p>
 
 ---
