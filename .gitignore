@@ -1,0 +1,15 @@
+# Built binaries
+cnv
+cnv.exe
+cnv-*
+dist/
+
+# Converted output
+Downloads/
+*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
